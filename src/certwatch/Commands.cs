@@ -84,7 +84,7 @@ public sealed class CheckCommand : AsyncCommand<CheckSettings>
         if (!string.IsNullOrEmpty(s.FromFile))
         {
             if (!File.Exists(s.FromFile)) { Render.Error($"file not found: {s.FromFile}"); return 78; }
-            AddHostLines(hosts, await File.ReadAllLinesAsync(s.FromFile));
+            AddHostLines(hosts, await File.ReadAllLinesAsync(s.FromFile, cancellationToken));
         }
 
         if (!Console.IsInputRedirected && hosts.Count == 0)
